@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erna & Kiki Wedding</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom, #f5eee6, #d2b48c);
+    text-align: center;
+}
+
+/* ORNAMEN */
+body::before {
+    content: "";
+    background: url('https://i.imgur.com/8Km9tLL.png');
+    opacity: 0.05;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+/* COVER */
+.cover {
+    height: 100vh;
+    background: #6b4f3b;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.cover h1 {
+    font-family: 'Playfair Display';
+    font-size: 40px;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    background: #d2b48c;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* CONTENT */
+.content {
+    display: none;
+    padding: 20px;
+}
+
+/* ANIMASI PREMIUM */
+@keyframes smoothReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.card {
+    background: white;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 420px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    animation: smoothReveal 1s ease forwards;
+}
+
+/* DELAY ANIMASI */
+.card:nth-child(1){animation-delay:.2s}
+.card:nth-child(2){animation-delay:.4s}
+.card:nth-child(3){animation-delay:.6s}
+.card:nth-child(4){animation-delay:.8s}
+.card:nth-child(5){animation-delay:1s}
+.card:nth-child(6){animation-delay:1.2s}
+
+h2 {
+    font-family: 'Playfair Display';
+    color: #4b2e2e;
+}
+
+/* FOTO MEMPELAI */
+.couple {
+    display: flex;
+    gap: 10px;
+}
+
+.couple div {
+    width: 50%;
+}
+
+.couple img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+/* BUTTON MAP */
+.map-btn {
+    background: #6b4f3b;
+    color: white;
+    margin-top: 10px;
+}
+
+/* FOOTER */
+footer {
+    margin: 40px 0;
+    color: #4b2e2e;
+}
+</style>
+</head>
+
+<body>
+
+<!-- COVER -->
+<div class="cover" id="cover">
+    <h1>Erna & Kiki</h1>
+    <p>Kepada Yth. <span id="guest"></span></p>
+    <button onclick="openInvite()">Buka Undangan</button>
+</div>
+
+<!-- CONTENT -->
+<div class="content" id="content">
+
+<div class="card">
+    <h2>Erna & Kiki</h2>
+    <p>Dengan penuh cinta kami mengundang Anda</p>
+</div>
+
+<div class="card">
+    <h2>Mempelai</h2>
+    <div class="couple">
+        <div>
+            <img src="erna.jpg">
+            <p>Erna</p>
+        </div>
+        <div>
+            <img src="kiki.jpg">
+            <p>Kiki</p>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Hari & Tanggal</h2>
+    <p>Kamis, 30 April 2026</p>
+    <p>08.00 WIB</p>
+</div>
+
+<div class="card">
+    <h2>Lokasi</h2>
+    <p>Dk. Binangun Bawah</p>
+    <p>Ds. Werdi, Kec. Paninggaran</p>
+    <a href="https://maps.app.goo.gl/AL7Q7PQtSkQ7MUwu5" target="_blank">
+        <button class="map-btn">📍 Lihat Lokasi</button>
+    </a>
+</div>
+
+<div class="card">
+    <h2>Amplop Digital 🤎</h2>
+    <p>DANA</p>
+    <p><strong>085642306083</strong></p>
+    <p>a.n. Tri Ernawati</p>
+    <button onclick="copyDana()">Salin Nomor</button>
+    <p id="copyMsg" style="display:none;">Berhasil disalin 🤎</p>
+</div>
+
+<div class="card">
+    <h2>RSVP</h2>
+    <button onclick="rsvp()">Konfirmasi Kehadiran</button>
+    <p id="thanks" style="display:none;">Terima kasih 🤎</p>
+</div>
+
+<footer>
+    Terima kasih atas doa dan kehadiran Anda
+</footer>
+
+</div>
+
+<!-- AUDIO -->
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3">
+</audio>
+
+<script>
+// nama tamu
+const urlParams = new URLSearchParams(window.location.search);
+const nama = urlParams.get('to');
+document.getElementById("guest").innerText = nama ? nama : "Tamu Undangan";
+
+// buka undangan
+function openInvite() {
+    document.getElementById("cover").style.display = "none";
+    document.getElementById("content").style.display = "block";
+    document.getElementById("music").play();
+}
+
+// dana copy
+function copyDana() {
+    navigator.clipboard.writeText("085642306083");
+    document.getElementById("copyMsg").style.display = "block";
+}
+
+// rsvp
+function rsvp() {
+    document.getElementById("thanks").style.display = "block";
+}
+</script>
+
+</body>
+</html>
